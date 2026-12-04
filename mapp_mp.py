@@ -16,7 +16,7 @@ data_str += "]"
 
 import requests
 
-url = 'http://206.207.50.58:5007/MT_ML_Qijun_Hong_Predict_noNN'
+url = 'http://jobs.sluschi-mapp.org:5007/MT_ML_Qijun_Hong_Predict_noNN'
 payload = data_str
 headers = {'content-type': 'application/json'}
 r = requests.post(url, data=payload, headers=headers)
