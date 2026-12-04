@@ -13,7 +13,7 @@ list_formula = []
 l = len(list_formula)
 if l == 0:
     df = pd.read_csv('chemical_formula.csv', names=['chemical_formula'])
-    list_formula = df.applymap(str)['chemical_formula'].tolist()
+    list_formula = df['chemical_formula'].map(str).tolist()
     l = len(list_formula)
 
 data_str = "["
@@ -24,15 +24,16 @@ data_str += "]"
 
 import requests
 
-url = 'http://206.207.50.58:5008/MT_ML_Qijun_Hong_Predict'
+MAPP_HOST = 'jobs.sluschi-mapp.org'
+url = f'http://{MAPP_HOST}:5008/MT_ML_Qijun_Hong_Predict'
 payload = data_str
 headers = {'content-type': 'application/json'}
 r_bm = requests.post(url, data=payload, headers=headers)
 
-url = 'http://206.207.50.58:5009/MT_ML_Qijun_Hong_Predict'
+url = f'http://{MAPP_HOST}:5009/MT_ML_Qijun_Hong_Predict'
 r_vl = requests.post(url, data=payload, headers=headers)
 
-url = 'http://206.207.50.58:5006/MT_ML_Qijun_Hong_Predict'
+url = f'http://{MAPP_HOST}:5006/MT_ML_Qijun_Hong_Predict'
 r_mp = requests.post(url, data=payload, headers=headers)
 
 ##%%
